@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d1b">
-<title>Go Dice par Kaiwen 2.2 — Animated Battle</title>
+<title>Go Dice par Kaiwen 2.3 — RPG Fullscreen</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1b;--panel:#111a2e;--panel2:#17243d;--line:#263c60;--cyan:#37dcff;--blue:#5487ff;--violet:#a879ff;--gold:#ffcf5a;--text:#f2f6ff;--muted:#9aabc9;--green:#4ce0a2;--red:#ff6e88;--glow:0 0 24px #258aff25}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b3970 0,#0b1428 42%,var(--bg) 75%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit}button{border:1px solid #3c65a0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#237bd7,#435be5);color:white;font-weight:750;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 18px #1769d333}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:not-allowed}button.secondary{background:#1b2943;border-color:#354b70;box-shadow:none}button.ghost{background:transparent;border-color:#354b70;box-shadow:none}button.gold{background:linear-gradient(135deg,#f3a92f,#f4d15b);color:#251900;border:0}button.danger{background:#52243a;border-color:#88435c;box-shadow:none}.wrap{max-width:1180px;margin:auto;padding:16px 18px 42px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#2cddff,#5969ff 60%,#a56cff);font-size:25px;box-shadow:0 0 28px #368aff55}.brand h1{font-size:clamp(21px,4vw,31px);line-height:1;margin:0;font-weight:950;letter-spacing:.02em}.brand h1 span{color:var(--cyan)}.sub{font-size:11px;color:var(--muted);letter-spacing:.15em;margin-top:5px}.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px;background:#111b30}.pill b{color:var(--green)}.hero{border:1px solid #2b4d7b;border-radius:22px;padding:20px;background:linear-gradient(115deg,#13294b,#111b31 60%,#1d1940);box-shadow:var(--glow);position:relative;overflow:hidden}.hero:after{content:'DICE';position:absolute;right:18px;top:-23px;font-size:110px;font-weight:1000;color:#ffffff08;pointer-events:none}.hero h2{margin:0 0 5px;font-size:clamp(21px,4vw,30px)}.hero p{margin:0;color:#b5c7e6;max-width:650px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}.panel{background:linear-gradient(145deg,#121e34ed,#0e1729f5);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 12px 35px #0002;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h3{margin:0;font-size:17px}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--cyan);font-weight:850;text-transform:uppercase}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{background:#0b1425;border:1px solid #30476c;border-radius:11px;color:var(--text);padding:11px 12px;min-width:0}.field:focus{outline:2px solid #398cff88}.dicegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.die{position:relative;min-height:142px;border:1px solid #30486e;border-radius:16px;padding:12px;background:linear-gradient(145deg,#172844,#0c1628);overflow:hidden}.die.connected{border-color:#286b8b;box-shadow:inset 0 0 20px #28cfff0b}.die.demo{border-style:dashed}.die .die-top{display:flex;justify-content:space-between;align-items:center;gap:5px}.die-name{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.led{width:8px;height:8px;border-radius:50%;background:#68758e;box-shadow:0 0 0 4px #68758e20;flex:none}.connected .led{background:var(--green);box-shadow:0 0 12px var(--green)}.face{font-size:54px;font-weight:950;line-height:1.15;text-align:center;padding:8px 0;color:#fff;text-shadow:0 0 20px #42caff88}.die-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}.die-controls{display:flex;gap:5px;margin-top:8px}.die-controls select{width:100%;font-size:11px;padding:5px}.die-controls button{padding:5px 8px;font-size:11px}.hold{border-color:var(--gold)!important;box-shadow:inset 0 0 18px #ffcf5a18!important}.hold .face{color:var(--gold)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.statusline{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#0a1425;color:var(--muted);font-size:12px;min-height:38px}.statusline.ok{color:var(--green)}.statusline.warn{color:var(--gold)}.players{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0c1629;border:1px solid #293e60;border-radius:12px;padding:9px 11px}.player strong{font-size:13px}.score{font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums}.gamegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.gamecard{min-height:100px;text-align:left;background:linear-gradient(145deg,#1b3153,#141e36);border:1px solid #34517c;border-radius:15px;padding:12px;box-shadow:none}.gamecard .ico{font-size:23px;display:block;margin-bottom:5px}.gamecard b{display:block;font-size:13px}.gamecard small{color:#a8bbdb;font-size:11px;display:block;margin-top:3px;font-weight:450}.gamecard.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 24px #21caff22}.gamearea{margin-top:14px;border:1px solid #35517d;border-radius:16px;padding:15px;background:linear-gradient(135deg,#132745,#10192e)}.gamearea h4{margin:0 0 5px;font-size:18px}.gamebig{text-align:center;font-size:clamp(26px,6vw,48px);font-weight:950;color:var(--cyan);padding:10px 0;text-shadow:0 0 24px #29caff33}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.scoretable{width:100%;border-collapse:collapse;font-size:12px}.scoretable th,.scoretable td{padding:8px 7px;border-bottom:1px solid #293d5d;text-align:center}.scoretable th:first-child,.scoretable td:first-child{text-align:left}.scoretable th{color:#a9c2e8;font-weight:750}.scoretable td button{padding:4px 8px;font-size:11px}.scoretable .total{color:var(--gold);font-weight:950}.scrollx{overflow-x:auto}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#162b48;border:1px solid #3b6b9b;color:white;padding:11px 16px;border-radius:12px;box-shadow:0 12px 40px #0008;z-index:10;max-width:90vw;text-align:center}.hidden{display:none!important}.footer{text-align:center;color:#7285a7;font-size:11px;margin-top:20px}.tag{font-size:10px;border:1px solid #39577e;color:#a9c5e9;border-radius:999px;padding:4px 7px}.targetbox{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.targetbox span{background:#0b1528;border:1px solid #30486e;border-radius:12px;padding:8px 13px;color:var(--muted)}.targetbox b{color:white;font-size:18px;display:block}
@@ -11,15 +11,55 @@
 
 .rpg-wrap{display:grid;gap:12px}.rpg-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}.rpg-card{background:#0b1528;border:1px solid #30486e;border-radius:13px;padding:11px}.rpg-card h5{margin:0 0 7px;font-size:14px}.hpbar{height:9px;background:#29364d;border-radius:99px;overflow:hidden;margin:5px 0}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff647f,#ffb05b);border-radius:99px}.rpg-log{max-height:150px;overflow:auto;background:#091222;border:1px solid #263c60;border-radius:12px;padding:10px;font-size:12px;color:#b8c9e6}.rpg-log p{margin:3px 0}.rpg-actions{display:flex;gap:8px;flex-wrap:wrap}.rpg-actions select{min-width:130px;flex:1}.rpg-hero.active{border-color:var(--cyan);box-shadow:0 0 0 1px #37dcff55}.rpg-hero.down{opacity:.55;filter:grayscale(.8)}
 .battle-stage{position:relative;overflow:hidden;border:1px solid #38547f;border-radius:16px;background:#081326;box-shadow:inset 0 0 35px #0b2b50;margin-bottom:12px}
-.battle-stage canvas{display:block;width:100%;height:auto;aspect-ratio:960/340}
+.battle-stage canvas{display:block;width:100%;height:auto;aspect-ratio:960/400}
 .battle-caption{position:absolute;left:12px;top:10px;padding:5px 9px;border-radius:999px;background:#081326cc;border:1px solid #3b5d86;color:#c7ddff;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .battle-legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;background:#0a1426;color:#9eb4d5;font-size:11px}
 .summon-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid #6849a1;background:#241a3b;border-radius:999px;padding:5px 9px;font-size:11px;color:#e3d5ff;margin:3px}
 .rpg-actions button{white-space:nowrap}
 @media(max-width:600px){.battle-caption{font-size:9px}.battle-legend{font-size:10px}}
+
+/* RPG immersive fullscreen interface */
+#gameArea.rpg-fullscreen{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;padding:clamp(10px,2vw,24px);overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% -18%,#284b78 0,#111d36 42%,#070b16 82%);box-shadow:none;isolation:isolate}
+#gameArea.rpg-fullscreen:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(#9cc8ff 1px,transparent 1.5px);background-size:47px 47px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+#gameArea.rpg-fullscreen>.panelhead{position:sticky;top:calc(-1 * clamp(10px,2vw,24px));z-index:5;margin:calc(-1 * clamp(10px,2vw,24px)) calc(-1 * clamp(10px,2vw,24px)) 14px;padding:13px clamp(12px,2vw,26px);background:#080f20ed;border-bottom:1px solid #49648b;backdrop-filter:blur(16px)}
+#gameArea.rpg-fullscreen #gameTitle{font-size:clamp(19px,3vw,30px);letter-spacing:.025em;text-shadow:0 2px 20px #58aaff55}
+#gameArea.rpg-fullscreen #gameEyebrow{color:#f3c96c}
+#gameArea.rpg-fullscreen #gameInfo,#gameArea.rpg-fullscreen #gameResult,#gameArea.rpg-fullscreen #gameMeta,#gameArea.rpg-fullscreen>.game-actions{display:none!important}
+#gameArea.rpg-fullscreen #gameExtra{max-width:1500px;margin:0 auto!important}
+#gameArea.rpg-fullscreen .rpg-wrap{gap:15px}
+#gameArea.rpg-fullscreen .battle-stage{border:1px solid #5879a7;border-radius:18px;background:#080e1c;box-shadow:0 16px 55px #0009,inset 0 0 55px #315b8733}
+#gameArea.rpg-fullscreen .battle-stage canvas{width:100%;max-height:54vh;object-fit:cover;aspect-ratio:960/400}
+#gameArea.rpg-fullscreen .battle-caption{background:#07101fe8;border-color:#7893b7;color:#e3edff;font-weight:800}
+#gameArea.rpg-fullscreen .battle-legend{background:#080f1eea;color:#c5d6ef;letter-spacing:.12em;font-weight:800;padding:10px 15px}
+#gameArea.rpg-fullscreen .rpg-card{background:linear-gradient(145deg,#172640f2,#0b1425f5);border:1px solid #405b83;border-radius:15px;padding:14px;box-shadow:0 8px 26px #0003}
+#gameArea.rpg-fullscreen .rpg-card h5{font-size:15px;color:#f4f6ff}
+#gameArea.rpg-fullscreen .rpg-top{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:11px}
+#gameArea.rpg-fullscreen .rpg-hero{position:relative;overflow:hidden;min-height:112px}
+#gameArea.rpg-fullscreen .rpg-hero:after{content:"";position:absolute;right:-18px;bottom:-34px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#4daaff20,transparent 70%);pointer-events:none}
+#gameArea.rpg-fullscreen .rpg-hero.active{border-color:#65dfff;box-shadow:0 0 0 1px #65dfff66,0 0 28px #2cbdff20}
+#gameArea.rpg-fullscreen .rpg-actions{gap:9px}
+#gameArea.rpg-fullscreen .rpg-actions select{min-height:45px;background:#081326;border:1px solid #45638d;color:#eef5ff;border-radius:11px;padding:10px}
+#gameArea.rpg-fullscreen .rpg-actions button{min-height:45px}
+#gameArea.rpg-fullscreen .rpg-log{max-height:125px;background:#080f1d;border-color:#354c6c}
+#gameArea.rpg-fullscreen .hpbar{height:11px;background:#27344a}
+#gameArea.rpg-fullscreen .hpbar i{box-shadow:0 0 12px #ff8c7655}
+#gameArea.rpg-fullscreen #closeGameBtn{background:linear-gradient(135deg,#67364b,#3d2239);border-color:#a45c76;padding:10px 15px}
+@media(max-width:650px){#gameArea.rpg-fullscreen{padding:9px}#gameArea.rpg-fullscreen>.panelhead{top:-9px;margin:-9px -9px 10px;padding:10px 12px}#gameArea.rpg-fullscreen .battle-stage canvas{max-height:40vh;min-height:220px;object-fit:cover}#gameArea.rpg-fullscreen .rpg-card{padding:11px}#gameArea.rpg-fullscreen .rpg-actions button,#gameArea.rpg-fullscreen .rpg-actions select{flex:1 1 44%;font-size:13px}}
+
+
+/* 2.4 — scène cinématique et interface RPG immersive */
+#gameArea.rpg-fullscreen{position:fixed;inset:0;z-index:1000;width:100vw;height:100dvh;max-height:100dvh;overflow-y:auto;margin:0;border:0;border-radius:0;padding:clamp(10px,2vw,24px);background:radial-gradient(ellipse at 50% 0%,#26395d 0,#0a1020 62%,#050811 100%);box-shadow:none}
+#gameArea.rpg-fullscreen>.panelhead{position:sticky;top:calc(-1 * clamp(10px,2vw,24px));z-index:5;background:linear-gradient(90deg,#0b1425f5,#1b2944f5,#0b1425f5);border-bottom:1px solid #6d83a4;padding:12px 16px;margin:calc(-1 * clamp(10px,2vw,24px)) calc(-1 * clamp(10px,2vw,24px)) 15px}
+#gameArea.rpg-fullscreen .battle-stage{overflow:hidden;background:#080e1c;box-shadow:0 20px 70px #000b,0 0 0 1px #8ca5c655,inset 0 0 65px #6c8fc522}
+#gameArea.rpg-fullscreen .battle-stage canvas{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain;aspect-ratio:960/400}
+#gameArea.rpg-fullscreen .rpg-card{backdrop-filter:blur(8px)}
+#gameArea.rpg-fullscreen .rpg-hero.active{transform:translateY(-2px);transition:transform .25s ease}
+#gameArea.rpg-fullscreen .rpg-actions button{box-shadow:0 5px 18px #0005}
+@media(max-width:650px){#gameArea.rpg-fullscreen .battle-stage canvas{max-height:42vh;min-height:220px}#gameArea.rpg-fullscreen .rpg-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head>
 <body><div class="wrap">
-<header><div class="brand"><div class="logo">🎲</div><div><h1>GO DICE <span>PAR KAIWEN</span></h1><div class="sub">VERSION 2.2 · ANIMATED BATTLE</div></div></div><div class="topright"><span class="pill">BLUETOOTH <b id="btCount">0 / 6</b></span><span class="pill">MODE <b id="modeBadge">MIXTE</b></span></div></header>
+<header><div class="brand"><div class="logo">🎲</div><div><h1>GO DICE <span>PAR KAIWEN</span></h1><div class="sub">VERSION 2.4 · RPG CINEMATIC 2D</div></div></div><div class="topright"><span class="pill">BLUETOOTH <b id="btCount">0 / 6</b></span><span class="pill">MODE <b id="modeBadge">MIXTE</b></span></div></header>
 <section class="hero"><div class="eyebrow">YOUR DICE · YOUR ARENA</div><h2>La partie commence ici.</h2><p>Connecte tes six GoDice, choisis ton mode de jeu et lance les dés. Chaque résultat reste associé à son dé.</p><div class="hero-actions"><button id="connectBtn">＋ Connecter un GoDice</button><button class="secondary" id="reconnectBtn">↻ Reconnexion</button><button class="secondary" id="demoBtn">Mode démo</button></div><div class="statusline" id="status">Prêt. Connecte ton premier GoDice pour commencer.</div></section>
 <div class="grid">
 <section class="panel span8"><div class="panelhead"><div><div class="eyebrow">LIVE HARDWARE</div><h3>Les six dés</h3></div><span class="tag" id="diceTag">0 connecté</span></div><div class="dicegrid" id="diceGrid"></div><div class="toolbar"><button class="secondary" id="batteryBtn">🔋 Batteries</button><button class="secondary" id="colorBtn">🌈 Identifier les couleurs</button><button class="ghost" id="clearDemoBtn">Effacer les dés démo</button></div><p class="tiny">Astuce : connecte les dés un par un avec le bouton. Les résultats Bluetooth sont mis à jour automatiquement.</p></section>
@@ -33,7 +73,7 @@
 <button class="gamecard" data-game="challenge"><span class="ico">⚡</span><b>Défi mystère</b><small>Un défi aléatoire à chaque lancer.</small></button>
 <button class="gamecard" data-game="rpg"><span class="ico">🐉</span><b>Go Dice RPG</b><small>Coopération · héros · donjons · boss.</small></button>
 </div><div class="gamearea hidden" id="gameArea"><div class="panelhead"><div><div class="eyebrow" id="gameEyebrow">ACTIVE GAME</div><h4 id="gameTitle">Partie</h4></div><button class="ghost" id="closeGameBtn">✕ Fermer</button></div><p class="muted" id="gameInfo">Lance tes dés physiques.</p><div class="gamebig" id="gameResult">—</div><div class="targetbox" id="gameMeta"></div><div class="game-actions" style="margin-top:12px"><button id="validateBtn">Valider le lancer</button><button class="secondary" id="nextBtn">Joueur suivant</button><button class="gold" id="newGameBtn">Nouvelle partie</button><button class="ghost" id="demoRollBtn">Lancer démo</button></div><div id="gameExtra" style="margin-top:14px"></div></div></section>
-</div><div class="footer">Go Dice par Kaiwen 2.1 · Prototype RPG 2D · Application communautaire non officielle · GoDice et Particula sont des marques de leurs propriétaires.</div></div><div id="toast" class="toast hidden"></div>
+</div><div class="footer">Go Dice par Kaiwen 2.4 · RPG Cinematic 2D · Application communautaire non officielle · GoDice et Particula sont des marques de leurs propriétaires.</div></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/gh/ParticulaCode/GoDiceJavaScriptAPI@main/godice.js"></script>
 <script>
 'use strict';
@@ -92,65 +132,135 @@ function rpgLog(msg){rpg.log.unshift(msg);rpg.log=rpg.log.slice(0,12);}
 function rpgBar(hp,max){return `<div class="hpbar"><i style="width:${Math.max(0,Math.min(100,hp/max*100))}%"></i></div>`;}
 let battleFX={type:'idle',start:0};let battleFrame=0;
 function triggerBattleFX(type){battleFX={type,start:performance.now()};}
-function drawBattle(){const c=$('rpgBattleCanvas');if(!c||!rpg)return;const ctx=c.getContext('2d');const w=c.width,h=c.height,t=performance.now()/1000;battleFrame++;ctx.clearRect(0,0,w,h);
- const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#101d3c');sky.addColorStop(.58,'#17213b');sky.addColorStop(1,'#080e1c');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
- // moon, distant ruins and drifting embers
- ctx.fillStyle='#d5e5ff';ctx.globalAlpha=.72;ctx.beginPath();ctx.arc(790,65,27,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
- ctx.fillStyle='#111a31';for(let i=0;i<8;i++){let x=i*145-20;ctx.fillRect(x,145-(i%3)*16,22,105+(i%3)*16);ctx.beginPath();ctx.moveTo(x-12,145-(i%3)*16);ctx.lineTo(x+11,115-(i%3)*16);ctx.lineTo(x+34,145-(i%3)*16);ctx.fill();}
- ctx.fillStyle='#28334a';ctx.fillRect(0,265,w,75);ctx.fillStyle='#52627d';ctx.fillRect(0,265,w,3);
- for(let i=0;i<22;i++){let x=(i*83+(t*18*(i%2?1:-1)))%w,y=210+Math.sin(t*1.6+i)*38;ctx.fillStyle=i%3?'#ffb65c':'#a879ff';ctx.globalAlpha=.25+((Math.sin(t*2+i)+1)*.18);ctx.beginPath();ctx.arc(x,y,1.5+(i%3),0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
- const elapsed=(performance.now()-battleFX.start)/1000,fxActive=elapsed<.85;let shake=fxActive&&battleFX.type==='hit'?Math.sin(elapsed*55)*5:0;ctx.save();ctx.translate(shake,0);
- // party side
- const heroX=[110,205,300,395];rpg.heroes.forEach((hero,i)=>{const x=heroX[i],alive=hero.hp>0,klass=hero.klass;let bob=Math.sin(t*2.7+i)*3;if(fxActive&&battleFX.type==='attack'&&i===rpg.turn)bob-=Math.sin(elapsed* Math.PI)*27;ctx.save();ctx.translate(x,0);ctx.globalAlpha=alive?1:.35;
- ctx.fillStyle='#070b15aa';ctx.beginPath();ctx.ellipse(0,270,28,7,0,0,Math.PI*2);ctx.fill();
- // cape/body silhouette
- ctx.fillStyle=klass==='warrior'?'#55769c':klass==='mage'?'#6654a2':klass==='archer'?'#397d70':'#59406f';ctx.beginPath();ctx.moveTo(-17,224+bob);ctx.lineTo(-12,176+bob);ctx.lineTo(0,164+bob);ctx.lineTo(15,178+bob);ctx.lineTo(20,225+bob);ctx.closePath();ctx.fill();
- ctx.fillStyle=klass==='necromancer'?'#21182e':'#c6d6ed';ctx.beginPath();ctx.arc(0,153+bob,13,0,Math.PI*2);ctx.fill();ctx.fillStyle=klass==='necromancer'?'#b47aff':'#1a263b';ctx.fillRect(-13,149+bob,26,6);
- ctx.strokeStyle=klass==='mage'?'#70d9ff':klass==='necromancer'?'#bd79ff':'#d7e5f7';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(16,190+bob);ctx.lineTo(25,132+bob);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(25,128+bob,5,0,Math.PI*2);ctx.fill();
- if(klass==='archer'){ctx.strokeStyle='#e3c18a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(18,184+bob,16,-1.2,1.2);ctx.stroke();}
- ctx.fillStyle='#f1f5ff';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(hero.name.slice(0,13),0,295);ctx.restore();});
- // controlled summoned skeletons, shown beside necromancer
- (rpg.summons||[]).forEach((sm,i)=>{let x=420+(i%3)*42,y=218+Math.floor(i/3)*24;ctx.fillStyle='#d5d9e8';ctx.fillRect(x-5,y-22,10,25);ctx.beginPath();ctx.arc(x,y-29,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#b88cff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x-10,y+9);ctx.moveTo(x,y-4);ctx.lineTo(x+10,y+9);ctx.stroke();});
- // enemy side: stylised dragon
- let enemyHit=fxActive&&battleFX.type==='hit';let dragonBob=Math.sin(t*2)*4;if(fxActive&&battleFX.type==='attack')dragonBob+=Math.sin(elapsed*8)*5;ctx.save();ctx.translate(700,dragonBob);
- ctx.fillStyle='#050912aa';ctx.beginPath();ctx.ellipse(0,270,105,12,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=enemyHit?'#ff7b83':'#8c4059';ctx.beginPath();ctx.moveTo(-45,190);ctx.lineTo(-120,125);ctx.lineTo(-78,207);ctx.lineTo(-130,220);ctx.lineTo(-40,228);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(30,180);ctx.lineTo(105,100);ctx.lineTo(90,200);ctx.lineTo(130,225);ctx.lineTo(40,225);ctx.closePath();ctx.fill();
- ctx.fillStyle=enemyHit?'#ff9b86':'#b95761';ctx.beginPath();ctx.ellipse(0,205,78,43,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(54,165,47,30,-.3,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(80,150);ctx.lineTo(125,170);ctx.lineTo(76,184);ctx.closePath();ctx.fill();
- ctx.fillStyle='#f7d36b';ctx.beginPath();ctx.arc(68,158,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#e2b8a1';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(36,146);ctx.lineTo(20,119);ctx.moveTo(65,145);ctx.lineTo(76,118);ctx.stroke();
- ctx.fillStyle='#f2f5ff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(rpg.monster.name,0,305);ctx.restore();ctx.restore();
- if(fxActive){
-   // Combat FX animés : trajectoires, arcs de frappe, impacts et particules.
-   const fade=Math.max(0,1-elapsed/.85);ctx.save();ctx.globalAlpha=fade;
-   if(['attack','command','sacrifice'].includes(battleFX.type)){
-     const p=Math.min(1,elapsed/.62),ease=1-Math.pow(1-p,3),sx=battleFX.type==='command'?455:420,ex=625;
-     const px=sx+(ex-sx)*ease,py=185-Math.sin(p*Math.PI)*48;
-     ctx.shadowBlur=22;ctx.shadowColor=battleFX.type==='command'?'#bd86ff':'#ffe18a';
-     ctx.fillStyle=battleFX.type==='command'?'#c99aff':'#fff0ae';ctx.beginPath();ctx.arc(px,py,7+Math.sin(elapsed*35)*2,0,Math.PI*2);ctx.fill();
-     if(battleFX.type==='attack'&&p>.48){ctx.strokeStyle='#fff0ae';ctx.lineWidth=7*(1-p)+1;ctx.beginPath();ctx.arc(670,194,35+(p-.48)*65,Math.PI*1.12,Math.PI*1.88);ctx.stroke();}
-     if(battleFX.type==='sacrifice'){for(let i=0;i<9;i++){let a=i*Math.PI*2/9+elapsed*5;ctx.fillStyle='#bd86ff';ctx.beginPath();ctx.arc(625+Math.cos(a)*25,185+Math.sin(a)*25,4,0,Math.PI*2);ctx.fill();}}
-   }
-   if(battleFX.type==='hit'){
-     ctx.strokeStyle='#ffcf70';ctx.lineWidth=5;ctx.shadowBlur=18;ctx.shadowColor='#ff694f';
-     for(let i=0;i<5;i++){let a=i*Math.PI*2/5+elapsed*7;ctx.beginPath();ctx.moveTo(700+Math.cos(a)*15,190+Math.sin(a)*15);ctx.lineTo(700+Math.cos(a)*48,190+Math.sin(a)*48);ctx.stroke();}
-   }
-   if(battleFX.type==='heal'||battleFX.type==='revive'||battleFX.type==='guard'){
-     const col=battleFX.type==='heal'?'#62f0b2':battleFX.type==='revive'?'#7ceaff':'#ffcf5a';ctx.strokeStyle=col;ctx.lineWidth=4;ctx.shadowBlur=22;ctx.shadowColor=col;
-     for(let i=0;i<7;i++){let a=i*Math.PI*2/7+elapsed*2,r=18+elapsed*34;ctx.beginPath();ctx.arc(260+Math.cos(a)*r,205+Math.sin(a)*r,4,0,Math.PI*2);ctx.stroke();}
-     ctx.beginPath();ctx.arc(260,205,24+elapsed*34,0,Math.PI*2);ctx.stroke();
-   }
-   if(battleFX.type==='summon'){
-     ctx.strokeStyle='#bd86ff';ctx.lineWidth=5;ctx.shadowBlur=25;ctx.shadowColor='#bd86ff';ctx.beginPath();ctx.ellipse(430,238,18+elapsed*34,6+elapsed*10,0,0,Math.PI*2);ctx.stroke();
-     for(let i=0;i<8;i++){let a=i*Math.PI/4+elapsed*4;ctx.fillStyle='#d5b5ff';ctx.beginPath();ctx.arc(430+Math.cos(a)*(20+elapsed*28),215+Math.sin(a)*(12+elapsed*20),3,0,Math.PI*2);ctx.fill();}
-   }
-   const labels={attack:'FRAPPE !',hit:'IMPACT !',heal:'SOIN',summon:'INVOCATION',revive:'RÉSURRECTION',command:'ORDRE DU NÉCROMANCIEN',guard:'PROTECTION',sacrifice:'SACRIFICE'};
-   ctx.fillStyle=battleFX.type==='heal'?'#62f0b2':battleFX.type==='summon'||battleFX.type==='command'||battleFX.type==='sacrifice'?'#c99aff':battleFX.type==='revive'?'#7ceaff':'#ffd36b';ctx.shadowBlur=20;ctx.shadowColor=ctx.fillStyle;ctx.font='900 22px system-ui';ctx.textAlign='center';ctx.fillText(labels[battleFX.type]||'',battleFX.type==='heal'||battleFX.type==='revive'?270:560,82-Math.sin(elapsed*7)*8);
-   ctx.restore();
+function drawBattle(){
+ const c=$('rpgBattleCanvas');if(!c||!rpg)return;
+ const ctx=c.getContext('2d'),w=c.width,h=c.height,t=performance.now()/1000;
+ battleFrame++;ctx.clearRect(0,0,w,h);
+ // Ciel cinématique, lune et montagnes en profondeur
+ const sky=ctx.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,'#101a39');sky.addColorStop(.42,'#263253');sky.addColorStop(1,'#090d1a');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(765,82,8,765,82,190);
+ glow.addColorStop(0,'#b9d8ff55');glow.addColorStop(1,'#b9d8ff00');ctx.fillStyle=glow;ctx.fillRect(560,0,400,270);
+ ctx.fillStyle='#d9e8ff';ctx.globalAlpha=.88;ctx.beginPath();ctx.arc(765,82,31,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#9fb7dc';ctx.globalAlpha=.25;ctx.beginPath();ctx.arc(754,72,8,0,Math.PI*2);ctx.arc(778,91,5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ // reliefs lointains
+ for(let layer=0;layer<3;layer++){
+  ctx.fillStyle=['#17213b','#111b32','#0d1729'][layer];ctx.beginPath();ctx.moveTo(0,205+layer*22);
+  for(let x=0;x<=w;x+=80){let y=165+layer*28+Math.sin(x*.012+layer*2)*22+Math.sin(x*.027)*10;ctx.lineTo(x,y);}
+  ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
  }
- if(battleFX.type!=='idle'&&elapsed>=.9)battleFX.type='idle';
+ // ruines gothiques
+ for(let i=0;i<7;i++){let x=i*158-25,base=278-(i%3)*15;
+  ctx.fillStyle='#0a1325';ctx.fillRect(x,base-85,28,105);
+  ctx.beginPath();ctx.moveTo(x-12,base-85);ctx.lineTo(x+14,base-120);ctx.lineTo(x+40,base-85);ctx.fill();
+  ctx.fillStyle='#f2bd6b';ctx.globalAlpha=.18;ctx.fillRect(x+10,base-62,5,15);ctx.globalAlpha=1;
+ }
+ // sol et dalle de combat
+ const floor=ctx.createLinearGradient(0,285,0,h);floor.addColorStop(0,'#39445b');floor.addColorStop(.25,'#1b263b');floor.addColorStop(1,'#090e19');
+ ctx.fillStyle=floor;ctx.fillRect(0,285,w,115);
+ ctx.strokeStyle='#8190a8';ctx.globalAlpha=.25;ctx.lineWidth=1;
+ for(let x=0;x<w;x+=80){ctx.beginPath();ctx.moveTo(x,285);ctx.lineTo(x-35,400);ctx.stroke();}
+ ctx.beginPath();ctx.moveTo(0,326);ctx.lineTo(w,326);ctx.stroke();ctx.globalAlpha=1;
+ // braises et brume
+ for(let i=0;i<35;i++){let x=(i*97+t*(i%2?13:-9)+960)%960,y=210+(i*37%170)+Math.sin(t*1.5+i)*12;
+  ctx.globalAlpha=.2+(Math.sin(t*2+i)+1)*.18;ctx.fillStyle=i%4===0?'#b98cff':'#ffb65c';ctx.beginPath();ctx.arc(x,y,1+(i%3),0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;
+ const elapsed=(performance.now()-battleFX.start)/1000,fxActive=elapsed<1.05;
+ const shake=fxActive&&battleFX.type==='hit'?Math.sin(elapsed*58)*6:0;
+ ctx.save();ctx.translate(shake,0);
+ // Héros illustrés : cape, armure, visage, équipement et animation d'élan
+ const heroX=[105,205,305,405];
+ rpg.heroes.forEach((hero,i)=>{
+  const klass=hero.klass,alive=hero.hp>0,active=i===rpg.turn&&rpg.status==='playing';
+  let bob=Math.sin(t*2.6+i*1.3)*3, lunge=fxActive&&battleFX.type==='attack'&&active?Math.sin(Math.min(1,elapsed/.7)*Math.PI)*38:0;
+  ctx.save();ctx.translate(heroX[i]+lunge,0);ctx.globalAlpha=alive?1:.32;
+  const colors={warrior:['#496b9d','#a9c8ed','#e6bd70'],mage:['#554b91','#9b8cff','#65dfff'],archer:['#326e60','#79b69a','#e9c78b'],necromancer:['#48315f','#a779d5','#c6a0ff']}[klass]||['#496b9d','#a9c8ed','#e6bd70'];
+  ctx.fillStyle='#03071299';ctx.beginPath();ctx.ellipse(0,333,29,8,0,0,Math.PI*2);ctx.fill();
+  // cape
+  ctx.fillStyle=colors[0];ctx.beginPath();ctx.moveTo(-13,220+bob);ctx.quadraticCurveTo(-31,260+bob,-24,306);ctx.lineTo(0,286);ctx.lineTo(22,306);ctx.quadraticCurveTo(25,252+bob,12,220+bob);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=colors[1];ctx.lineWidth=2;ctx.stroke();
+  // jambes et bottes
+  ctx.strokeStyle='#26344b';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,273+bob);ctx.lineTo(-10,315);ctx.moveTo(7,273+bob);ctx.lineTo(12,315);ctx.stroke();
+  ctx.strokeStyle='#a8b7ce';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-17,318);ctx.lineTo(-4,318);ctx.moveTo(5,318);ctx.lineTo(19,318);ctx.stroke();
+  // torse armuré
+  ctx.fillStyle=colors[0];ctx.beginPath();ctx.moveTo(-17,218+bob);ctx.lineTo(-12,187+bob);ctx.lineTo(0,178+bob);ctx.lineTo(14,188+bob);ctx.lineTo(18,221+bob);ctx.lineTo(0,239+bob);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=colors[1];ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=colors[2];ctx.beginPath();ctx.moveTo(-10,190+bob);ctx.lineTo(0,184+bob);ctx.lineTo(10,190+bob);ctx.lineTo(0,211+bob);ctx.closePath();ctx.fill();
+  // bras
+  ctx.strokeStyle=colors[1];ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-12,195+bob);ctx.lineTo(-22,222+bob);ctx.moveTo(12,195+bob);ctx.lineTo(23,218+bob);ctx.stroke();
+  // tête et capuche/casque
+  ctx.fillStyle='#d6b49b';ctx.beginPath();ctx.arc(0,165+bob,12,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=klass==='necromancer'?'#251a35':klass==='mage'?'#29264f':'#394c67';
+  ctx.beginPath();ctx.moveTo(-14,163+bob);ctx.lineTo(-10,145+bob);ctx.lineTo(0,137+bob);ctx.lineTo(11,145+bob);ctx.lineTo(14,163+bob);ctx.closePath();ctx.fill();
+  ctx.fillStyle=klass==='necromancer'?'#d7aaff':'#f6d78d';ctx.fillRect(-8,164+bob,4,2);ctx.fillRect(4,164+bob,4,2);
+  // arme caractéristique
+  if(klass==='warrior'){
+   ctx.strokeStyle='#d8e6f5';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(25,215+bob);ctx.lineTo(44,150+bob);ctx.stroke();
+   ctx.strokeStyle='#e7c779';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(17,207+bob);ctx.lineTo(34,212+bob);ctx.stroke();
+  }else if(klass==='archer'){
+   ctx.strokeStyle='#d7bd8c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(25,207+bob,21,-1.25,1.25);ctx.stroke();
+   ctx.strokeStyle='#e8e4d7';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(18,188+bob);ctx.lineTo(18,226+bob);ctx.stroke();
+  }else{
+   ctx.strokeStyle=colors[2];ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(24,222+bob);ctx.lineTo(29,143+bob);ctx.stroke();
+   ctx.shadowBlur=18;ctx.shadowColor=colors[2];ctx.fillStyle=colors[2];ctx.beginPath();ctx.arc(29,139+bob,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  }
+  ctx.fillStyle='#eef4ff';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(hero.name.slice(0,14),0,355);
+  if(active){ctx.strokeStyle='#f6d47d';ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(0,333,35+Math.sin(t*5)*3,10,0,0,Math.PI*2);ctx.stroke();}
+  ctx.restore();
+ });
+ // squelettes invoqués
+ (rpg.summons||[]).forEach((sm,i)=>{const x=435+(i%3)*34,y=278+Math.floor(i/3)*22;
+  ctx.save();ctx.translate(x,y+Math.sin(t*4+i)*2);ctx.strokeStyle='#d8dced';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(0,0);ctx.moveTo(0,-15);ctx.lineTo(-10,-5);ctx.moveTo(0,-15);ctx.lineTo(10,-5);ctx.moveTo(0,0);ctx.lineTo(-8,14);ctx.moveTo(0,0);ctx.lineTo(8,14);ctx.stroke();
+  ctx.fillStyle='#e8e8f0';ctx.beginPath();ctx.arc(0,-34,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b88cff';ctx.fillRect(-5,-36,3,3);ctx.fillRect(3,-36,3,3);ctx.restore();
+ });
+ // Dragon : ailes membraneuses, écailles, cornes et queue animée
+ const dragonBob=Math.sin(t*2)*4+(fxActive&&battleFX.type==='attack'?Math.sin(elapsed*10)*6:0);
+ ctx.save();ctx.translate(730,dragonBob);
+ ctx.fillStyle='#02061199';ctx.beginPath();ctx.ellipse(0,337,112,12,0,0,Math.PI*2);ctx.fill();
+ const wingBeat=Math.sin(t*3)*13;
+ ctx.fillStyle='#572d48';ctx.strokeStyle='#c16a70';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(-28,225);ctx.lineTo(-116,110+wingBeat);ctx.lineTo(-92,215);ctx.lineTo(-160,177);ctx.lineTo(-110,260);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(22,218);ctx.lineTo(95,102-wingBeat);ctx.lineTo(82,216);ctx.lineTo(145,164);ctx.lineTo(105,265);ctx.closePath();ctx.fill();ctx.stroke();
+ // queue
+ ctx.strokeStyle='#8c4059';ctx.lineWidth=19;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-52,265);ctx.quadraticCurveTo(-135,285+Math.sin(t*2)*9,-165,240);ctx.stroke();
+ // corps
+ const dragonColor=fxActive&&battleFX.type==='hit'?'#ff8b7c':'#963f59';
+ ctx.fillStyle=dragonColor;ctx.beginPath();ctx.ellipse(0,263,78,52,-.08,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#d18a69';ctx.beginPath();ctx.ellipse(16,282,48,25,.1,0,Math.PI*2);ctx.fill();
+ // cou et tête
+ ctx.fillStyle=dragonColor;ctx.beginPath();ctx.moveTo(30,245);ctx.quadraticCurveTo(42,183,70,169);ctx.lineTo(102,184);ctx.lineTo(74,255);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.ellipse(88,174,43,29,-.18,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#e6a16b';ctx.beginPath();ctx.moveTo(112,177);ctx.lineTo(151,192);ctx.lineTo(112,203);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ffe18a';ctx.shadowBlur=12;ctx.shadowColor='#ffcf65';ctx.beginPath();ctx.ellipse(91,165,5,8,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ ctx.strokeStyle='#ead4b5';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(65,153);ctx.lineTo(48,122);ctx.moveTo(92,151);ctx.lineTo(105,119);ctx.stroke();
+ // plaques dorsales
+ ctx.fillStyle='#d77b72';for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(-48+i*17,222);ctx.lineTo(-40+i*17,204);ctx.lineTo(-31+i*17,225);ctx.fill();}
+ ctx.fillStyle='#f1f5ff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(rpg.monster.name,0,375);ctx.restore();
+ ctx.restore();
+ // effets de combat animés
+ if(fxActive){
+  const fade=Math.max(0,1-elapsed/1.05),p=Math.min(1,elapsed/.72);ctx.save();ctx.globalAlpha=fade;
+  if(['attack','command','sacrifice'].includes(battleFX.type)){
+   const sx=battleFX.type==='command'?455:420,ex=640,px=sx+(ex-sx)*(1-Math.pow(1-p,3)),py=240-Math.sin(p*Math.PI)*95;
+   ctx.shadowBlur=25;ctx.shadowColor=battleFX.type==='command'?'#c39aff':'#ffe18a';ctx.fillStyle=battleFX.type==='command'?'#c39aff':'#fff0ae';
+   ctx.beginPath();ctx.arc(px,py,8+Math.sin(elapsed*32)*2,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#fff0ae';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(px-24,py+8);ctx.lineTo(px-5,py-5);ctx.stroke();
+   if(p>.55){ctx.strokeStyle='#fff2bf';ctx.lineWidth=7*(1-p)+1;ctx.beginPath();ctx.arc(715,245,30+(p-.55)*80,Math.PI*1.1,Math.PI*1.9);ctx.stroke();}
+  }
+  if(battleFX.type==='hit'){ctx.strokeStyle='#ffcf70';ctx.lineWidth=5;ctx.shadowBlur=22;ctx.shadowColor='#ff694f';for(let i=0;i<8;i++){let a=i*Math.PI/4+elapsed*7;ctx.beginPath();ctx.moveTo(730+Math.cos(a)*15,245+Math.sin(a)*15);ctx.lineTo(730+Math.cos(a)*52,245+Math.sin(a)*52);ctx.stroke();}}
+  if(['heal','revive','guard'].includes(battleFX.type)){const col=battleFX.type==='heal'?'#62f0b2':battleFX.type==='revive'?'#7ceaff':'#ffcf5a';ctx.strokeStyle=col;ctx.lineWidth=4;ctx.shadowBlur=22;ctx.shadowColor=col;for(let i=0;i<9;i++){let a=i*Math.PI*2/9+elapsed*2,r=22+elapsed*42;ctx.beginPath();ctx.arc(260+Math.cos(a)*r,235+Math.sin(a)*r,5,0,Math.PI*2);ctx.stroke();}ctx.beginPath();ctx.arc(260,235,25+elapsed*36,0,Math.PI*2);ctx.stroke();}
+  if(battleFX.type==='summon'){ctx.strokeStyle='#bd86ff';ctx.lineWidth=5;ctx.shadowBlur=25;ctx.shadowColor='#bd86ff';ctx.beginPath();ctx.ellipse(450,310,18+elapsed*42,7+elapsed*12,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<10;i++){let a=i*Math.PI/5+elapsed*4;ctx.fillStyle='#d5b5ff';ctx.beginPath();ctx.arc(450+Math.cos(a)*(20+elapsed*35),285+Math.sin(a)*(12+elapsed*24),3,0,Math.PI*2);ctx.fill();}}
+  const labels={attack:'ATTAQUE !',hit:'IMPACT !',heal:'SOIN MAGIQUE',summon:'INVOCATION',revive:'RÉSURRECTION',command:'ORDRE DU NÉCROMANCIEN',guard:'PROTECTION',sacrifice:'SACRIFICE'};
+  ctx.fillStyle=battleFX.type==='heal'?'#62f0b2':battleFX.type==='summon'||battleFX.type==='command'||battleFX.type==='sacrifice'?'#c99aff':battleFX.type==='revive'?'#7ceaff':'#ffd36b';
+  ctx.shadowBlur=22;ctx.shadowColor=ctx.fillStyle;ctx.font='900 25px system-ui';ctx.textAlign='center';ctx.fillText(labels[battleFX.type]||'',battleFX.type==='heal'||battleFX.type==='revive'?270:590,55-Math.sin(elapsed*7)*8);
+  ctx.restore();
+ }
+ if(battleFX.type!=='idle'&&elapsed>=1.1)battleFX.type='idle';
 }
 function battleLoop(){if($('rpgBattleCanvas'))drawBattle();requestAnimationFrame(battleLoop);}if(!window.__kaiwenBattleLoop){window.__kaiwenBattleLoop=true;requestAnimationFrame(battleLoop);}
 function renderRpg(){if(!rpg)return;const host=$('gameExtra');const living=rpg.heroes.filter(h=>h.hp>0);const active=rpg.heroes[rpg.turn];let html='<div class="rpg-wrap">';
- html+='<div class="battle-stage"><canvas id="rpgBattleCanvas" width="960" height="340" aria-label="Arène de combat 2D : équipe des héros face au monstre"></canvas><span class="battle-caption">Arène de combat · caméra latérale</span><div class="battle-legend"><span>◀ ÉQUIPE DES HÉROS</span><span>ENNEMI ▶</span></div></div>';
+ html+='<div class="battle-stage"><canvas id="rpgBattleCanvas" width="960" height="400" aria-label="Arène de combat 2D : équipe des héros face au monstre"></canvas><span class="battle-caption">Arène de combat · caméra latérale</span><div class="battle-legend"><span>◀ ÉQUIPE DES HÉROS</span><span>ENNEMI ▶</span></div></div>';
  html+='<div class="rpg-top"><div class="rpg-card"><div class="eyebrow">DONJON '+(rpg.floor+1)+'</div><h5>'+rpg.monster.icon+' '+escapeHtml(rpg.monster.name)+'</h5><b>'+rpg.monster.hp+' / '+rpg.monster.maxHp+' PV</b>'+rpgBar(rpg.monster.hp,rpg.monster.maxHp)+'</div><div class="rpg-card"><div class="eyebrow">TOUR '+rpg.round+'</div><h5>'+(rpg.status==='playing'?'À jouer : '+(active?escapeHtml(active.name):'—'):rpg.status==='won'?'🏆 Victoire !':'💀 Aventure terminée')+'</h5><span class="tiny">'+living.length+' héros encore debout</span></div></div>';
  html+='<div class="rpg-top">'+rpg.heroes.map((h,i)=>{const c=rpgClasses[h.klass];return `<div class="rpg-card rpg-hero ${i===rpg.turn&&rpg.status==='playing'?'active':''} ${h.hp<=0?'down':''}"><h5>${c.icon} ${escapeHtml(h.name)} · ${c.name}</h5><b>${h.hp>0?h.hp+' / '+h.maxHp+' PV':'INCONSCIENT'}</b>${rpgBar(h.hp,h.maxHp)}<span class="tiny">Niv. ${h.level} · ${h.xp} XP ${h.acted?'· Action jouée':''}</span></div>`;}).join('')+'</div>';
  if((rpg.summons||[]).length){html+='<div class="rpg-card"><h5>☠ Invocations sous contrôle</h5>'+rpg.summons.map((sm,i)=>`<span class="summon-chip">💀 ${escapeHtml(sm.name)} · ${sm.hp} PV</span>`).join('')+'</div>';}
@@ -191,10 +301,10 @@ function performRpgAction(){if(!rpg||rpg.status!=='playing')return;const hero=rp
  else advanceRpgTurn();saveRpg();renderRpg();
 }
 function nextRpgFloor(){if(!rpg||rpg.status!=='won')return;rpg.floor++;const monster=rpgMonsters[Math.min(rpg.floor,rpgMonsters.length-1)];rpg.monster={...monster,maxHp:monster.hp};rpg.summons=[];rpg.heroes.forEach(h=>{h.hp=Math.min(h.maxHp,h.hp+8);h.acted=false;});rpg.turn=rpg.heroes.findIndex(h=>h.hp>0);rpg.round=1;rpg.status='playing';rpgLog(`Nouveau donjon : ${monster.name}. Les héros récupèrent 8 PV.`);saveRpg();renderRpg();}
-function startRpg(quick=false){rpgIsCampaign=!quick;if(quick){rpg=makeRpg();}else{rpg=loadRpg()||makeRpg();}activeGame='rpg';$('gameArea').classList.remove('hidden');$('gameTitle').textContent='🐉 Go Dice RPG · La Quête des Six Royaumes';$('gameInfo').textContent='Aventure coopérative 2D : attaques animées, projectiles, impacts, soins et invocations. Mage soigneur, nécromancien tacticien.';$('gameResult').textContent='À L’AVENTURE';$('gameMeta').innerHTML='';$('validateBtn').classList.add('hidden');$('nextBtn').classList.add('hidden');$('newGameBtn').classList.add('hidden');$('gameExtra').innerHTML='';renderRpg();document.querySelectorAll('.gamecard').forEach(b=>b.classList.toggle('active',b.dataset.game==='rpg'));say('Go Dice RPG prêt. Les résultats des dés physiques servent aux actions.','ok');}
+function startRpg(quick=false){document.body.classList.add('rpg-open');$('gameArea').classList.add('rpg-fullscreen');rpgIsCampaign=!quick;if(quick){rpg=makeRpg();}else{rpg=loadRpg()||makeRpg();}activeGame='rpg';$('gameArea').classList.remove('hidden');$('gameTitle').textContent='🐉 Go Dice RPG · La Quête des Six Royaumes';$('gameInfo').textContent='Arène 2D cinématique : héros détaillés, dragon animé, projectiles, impacts, soins et invocations. Mage soigneur, nécromancien tacticien.';$('gameResult').textContent='À L’AVENTURE';$('gameMeta').innerHTML='';$('validateBtn').classList.add('hidden');$('nextBtn').classList.add('hidden');$('newGameBtn').classList.add('hidden');$('gameExtra').innerHTML='';renderRpg();document.querySelectorAll('.gamecard').forEach(b=>b.classList.toggle('active',b.dataset.game==='rpg'));say('Go Dice RPG prêt. Les résultats des dés physiques servent aux actions.','ok');}
 const gameTitles={rpg:'🐉 Go Dice RPG',yams:'🏆 Yams 6 dés',duel:'⚔️ Duel',race:'🚀 Course au total',target:'🎯 Nombre cible',memory:'🧠 Mémoire',challenge:'⚡ Défi mystère'};
-function startGame(key){if(key==='rpg'){startRpg(false);return;}$('validateBtn').classList.remove('hidden');$('newGameBtn').classList.remove('hidden');activeGame=key;game={throws:0,round:0,target:0,sequence:[],seqIndex:0,results:[],yamsScores:{},yamsUsed:{},yamsPlayer:0};players.forEach(p=>p.score=0);document.querySelectorAll('.gamecard').forEach(b=>b.classList.toggle('active',b.dataset.game===key));$('gameArea').classList.remove('hidden');$('gameTitle').textContent=gameTitles[key];$('gameMeta').innerHTML='';$('gameExtra').innerHTML='';$('nextBtn').classList.toggle('hidden',!['duel','race'].includes(key));if(key==='target'){game.target=12+Math.floor(Math.random()*25);setGameResult('???','Lance tes dés puis valide. Le but est de te rapprocher du total secret (12 à 36).');}else if(key==='memory'){game.sequence=Array.from({length:4},()=>1+Math.floor(Math.random()*6));game.seqIndex=0;setGameResult('MÉMORISE','Suite à retenir : '+game.sequence.join(' · ')+'. Appuie sur « Cacher la suite » quand tu es prêt.');$('gameExtra').innerHTML='<button class="secondary" id="hideSequence">Cacher la suite</button>';document.getElementById('hideSequence').onclick=()=>setGameResult('À TOI','Lance un seul dé à la fois et valide chaque résultat.');}else if(key==='yams'){renderYams();setGameResult('LANCER 1 / 3','Jusqu’à trois lancers par tour. Utilise « Garder » sous les dés pour conserver ceux que tu souhaites.');}else if(key==='duel'){setGameResult('DUEL','Chaque joueur lance les dés à son tour. Le total le plus élevé remporte la manche.');}else if(key==='race'){setGameResult('0 / 100','Chaque lancer validé ajoute son total au score du joueur actif.');}else if(key==='challenge'){setGameResult('À TOI DE JOUER','Lance les dés et découvre ton défi.');}say('Mini-jeu lancé : '+gameTitles[key],'ok');}
-document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>startGame(b.dataset.game));$('closeGameBtn').onclick=()=>{$('gameArea').classList.add('hidden');$('validateBtn').classList.remove('hidden');$('newGameBtn').classList.remove('hidden');activeGame='';document.querySelectorAll('.gamecard').forEach(b=>b.classList.remove('active'));};$('newGameBtn').onclick=()=>activeGame&&startGame(activeGame);
+function startGame(key){if(key==='rpg'){startRpg(false);return;}document.body.classList.remove('rpg-open');$('gameArea').classList.remove('rpg-fullscreen');$('validateBtn').classList.remove('hidden');$('newGameBtn').classList.remove('hidden');activeGame=key;game={throws:0,round:0,target:0,sequence:[],seqIndex:0,results:[],yamsScores:{},yamsUsed:{},yamsPlayer:0};players.forEach(p=>p.score=0);document.querySelectorAll('.gamecard').forEach(b=>b.classList.toggle('active',b.dataset.game===key));$('gameArea').classList.remove('hidden');$('gameTitle').textContent=gameTitles[key];$('gameMeta').innerHTML='';$('gameExtra').innerHTML='';$('nextBtn').classList.toggle('hidden',!['duel','race'].includes(key));if(key==='target'){game.target=12+Math.floor(Math.random()*25);setGameResult('???','Lance tes dés puis valide. Le but est de te rapprocher du total secret (12 à 36).');}else if(key==='memory'){game.sequence=Array.from({length:4},()=>1+Math.floor(Math.random()*6));game.seqIndex=0;setGameResult('MÉMORISE','Suite à retenir : '+game.sequence.join(' · ')+'. Appuie sur « Cacher la suite » quand tu es prêt.');$('gameExtra').innerHTML='<button class="secondary" id="hideSequence">Cacher la suite</button>';document.getElementById('hideSequence').onclick=()=>setGameResult('À TOI','Lance un seul dé à la fois et valide chaque résultat.');}else if(key==='yams'){renderYams();setGameResult('LANCER 1 / 3','Jusqu’à trois lancers par tour. Utilise « Garder » sous les dés pour conserver ceux que tu souhaites.');}else if(key==='duel'){setGameResult('DUEL','Chaque joueur lance les dés à son tour. Le total le plus élevé remporte la manche.');}else if(key==='race'){setGameResult('0 / 100','Chaque lancer validé ajoute son total au score du joueur actif.');}else if(key==='challenge'){setGameResult('À TOI DE JOUER','Lance les dés et découvre ton défi.');}say('Mini-jeu lancé : '+gameTitles[key],'ok');}
+document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>startGame(b.dataset.game));$('closeGameBtn').onclick=()=>{document.body.classList.remove('rpg-open');$('gameArea').classList.remove('rpg-fullscreen');$('gameArea').classList.add('hidden');$('validateBtn').classList.remove('hidden');$('newGameBtn').classList.remove('hidden');activeGame='';document.querySelectorAll('.gamecard').forEach(b=>b.classList.remove('active'));};$('newGameBtn').onclick=()=>activeGame&&startGame(activeGame);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gameArea').classList.contains('rpg-fullscreen'))$('closeGameBtn').click();});
 function validateThrow(){if(!activeGame)return;const playerIndex=activeGame==='yams'?game.yamsPlayer:turn;const vals=diceForPlayer(playerIndex);if(!vals.length){toast(mode==='assigned'?'Attribue au moins un dé à ce joueur.':'Aucun résultat disponible. Lance un dé ou utilise la démo.');return;}const selected=vals.filter(d=>!d.held);const values=selected.map(d=>d.value);if(!values.length){toast('Tous les dés sont gardés. Libère-en au moins un.');return;}const total=values.reduce((a,b)=>a+b,0);if(activeGame==='rpg'){performRpgAction();return;}game.throws++;
  if(activeGame==='yams'){game.results=vals.map(d=>d.value);setGameResult(game.results.join(' · '),`Lancer ${game.throws}/3 · Total ${game.results.reduce((a,b)=>a+b,0)} · Garde les dés que tu veux conserver.`);if(game.throws>=3){$('gameInfo').textContent+=' Tu peux maintenant choisir une catégorie de score.';renderYams(true);} }
  else if(activeGame==='duel'){players[turn].score=total;setGameResult(total+' points',players[turn].name+' marque '+total+' points. Passe au joueur suivant pour son lancer.');renderPlayers();}
