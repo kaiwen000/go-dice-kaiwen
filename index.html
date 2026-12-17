@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d1b">
-<title>Go Dice par Kaiwen 3.1</title>
+<title>Go Dice par Kaiwen 3.2</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1b;--panel:#111a2e;--panel2:#17243d;--line:#263c60;--cyan:#37dcff;--blue:#5487ff;--violet:#a879ff;--gold:#ffcf5a;--text:#f2f6ff;--muted:#9aabc9;--green:#4ce0a2;--red:#ff6e88;--glow:0 0 24px #258aff25}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b3970 0,#0b1428 42%,var(--bg) 75%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit}button{border:1px solid #3c65a0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#237bd7,#435be5);color:white;font-weight:750;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 18px #1769d333}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:not-allowed}button.secondary{background:#1b2943;border-color:#354b70;box-shadow:none}button.ghost{background:transparent;border-color:#354b70;box-shadow:none}button.gold{background:linear-gradient(135deg,#f3a92f,#f4d15b);color:#251900;border:0}button.danger{background:#52243a;border-color:#88435c;box-shadow:none}.wrap{max-width:1180px;margin:auto;padding:16px 18px 42px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#2cddff,#5969ff 60%,#a56cff);font-size:25px;box-shadow:0 0 28px #368aff55}.brand h1{font-size:clamp(21px,4vw,31px);line-height:1;margin:0;font-weight:950;letter-spacing:.02em}.brand h1 span{color:var(--cyan)}.sub{font-size:11px;color:var(--muted);letter-spacing:.15em;margin-top:5px}.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px;background:#111b30}.pill b{color:var(--green)}.hero{border:1px solid #2b4d7b;border-radius:22px;padding:20px;background:linear-gradient(115deg,#13294b,#111b31 60%,#1d1940);box-shadow:var(--glow);position:relative;overflow:hidden}.hero:after{content:'DICE';position:absolute;right:18px;top:-23px;font-size:110px;font-weight:1000;color:#ffffff08;pointer-events:none}.hero h2{margin:0 0 5px;font-size:clamp(21px,4vw,30px)}.hero p{margin:0;color:#b5c7e6;max-width:650px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}.panel{background:linear-gradient(145deg,#121e34ed,#0e1729f5);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 12px 35px #0002;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h3{margin:0;font-size:17px}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--cyan);font-weight:850;text-transform:uppercase}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{background:#0b1425;border:1px solid #30476c;border-radius:11px;color:var(--text);padding:11px 12px;min-width:0}.field:focus{outline:2px solid #398cff88}.dicegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.die{position:relative;min-height:142px;border:1px solid #30486e;border-radius:16px;padding:12px;background:linear-gradient(145deg,#172844,#0c1628);overflow:hidden}.die.connected{border-color:#286b8b;box-shadow:inset 0 0 20px #28cfff0b}.die.demo{border-style:dashed}.die .die-top{display:flex;justify-content:space-between;align-items:center;gap:5px}.die-name{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.led{width:8px;height:8px;border-radius:50%;background:#68758e;box-shadow:0 0 0 4px #68758e20;flex:none}.connected .led{background:var(--green);box-shadow:0 0 12px var(--green)}.face{font-size:54px;font-weight:950;line-height:1.15;text-align:center;padding:8px 0;color:#fff;text-shadow:0 0 20px #42caff88}.die-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}.die-controls{display:flex;gap:5px;margin-top:8px}.die-controls select{width:100%;font-size:11px;padding:5px}.die-controls button{padding:5px 8px;font-size:11px}.hold{border-color:var(--gold)!important;box-shadow:inset 0 0 18px #ffcf5a18!important}.hold .face{color:var(--gold)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.statusline{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#0a1425;color:var(--muted);font-size:12px;min-height:38px}.statusline.ok{color:var(--green)}.statusline.warn{color:var(--gold)}.players{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0c1629;border:1px solid #293e60;border-radius:12px;padding:9px 11px}.player strong{font-size:13px}.score{font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums}.gamegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.gamecard{min-height:100px;text-align:left;background:linear-gradient(145deg,#1b3153,#141e36);border:1px solid #34517c;border-radius:15px;padding:12px;box-shadow:none}.gamecard .ico{font-size:23px;display:block;margin-bottom:5px}.gamecard b{display:block;font-size:13px}.gamecard small{color:#a8bbdb;font-size:11px;display:block;margin-top:3px;font-weight:450}.gamecard.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 24px #21caff22}.gamearea{margin-top:14px;border:1px solid #35517d;border-radius:16px;padding:15px;background:linear-gradient(135deg,#132745,#10192e)}.gamearea h4{margin:0 0 5px;font-size:18px}.gamebig{text-align:center;font-size:clamp(26px,6vw,48px);font-weight:950;color:var(--cyan);padding:10px 0;text-shadow:0 0 24px #29caff33}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.scoretable{width:100%;border-collapse:collapse;font-size:12px}.scoretable th,.scoretable td{padding:8px 7px;border-bottom:1px solid #293d5d;text-align:center}.scoretable th:first-child,.scoretable td:first-child{text-align:left}.scoretable th{color:#a9c2e8;font-weight:750}.scoretable td button{padding:4px 8px;font-size:11px}.scoretable .total{color:var(--gold);font-weight:950}.scrollx{overflow-x:auto}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#162b48;border:1px solid #3b6b9b;color:white;padding:11px 16px;border-radius:12px;box-shadow:0 12px 40px #0008;z-index:10;max-width:90vw;text-align:center}.hidden{display:none!important}.footer{text-align:center;color:#7285a7;font-size:11px;margin-top:20px}.tag{font-size:10px;border:1px solid #39577e;color:#a9c5e9;border-radius:999px;padding:4px 7px}.targetbox{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.targetbox span{background:#0b1528;border:1px solid #30486e;border-radius:12px;padding:8px 13px;color:var(--muted)}.targetbox b{color:white;font-size:18px;display:block}
@@ -69,7 +69,7 @@ body{background:#0d0e1a;color:white;font-family:Arial,sans-serif}.wrap{max-width
 <section class="panel span8"><div class="panelhead"><div><div class="eyebrow">BLUETOOTH</div><h3>Les six dés</h3></div><span class="tag" id="diceTag">0 connecté</span></div><div class="dicegrid" id="diceGrid"></div><div class="toolbar"><button class="secondary" id="batteryBtn">🔋 Batteries</button><button class="secondary" id="colorBtn">🌈 Identifier les couleurs</button><button class="ghost" id="clearDemoBtn">Effacer les dés démo</button></div><p class="tiny">Astuce : connecte les dés un par un avec le bouton. Les résultats Bluetooth sont mis à jour automatiquement.</p></section>
 <section class="panel span4"><div class="panelhead"><div><div class="eyebrow">PARTIE</div><h3>Joueurs & équipes</h3></div></div><div class="row"><input class="field" id="playerInput" maxlength="18" placeholder="Nom du joueur" style="flex:1"><button id="addPlayerBtn">Ajouter</button></div><div class="players" id="players" style="margin-top:10px"></div><div style="margin-top:13px"><label class="tiny" for="modeSelect">Mode de répartition</label><select class="field" id="modeSelect" style="width:100%;margin-top:5px"><option value="free">Libre — tous les dés ensemble</option><option value="assigned">Dés attribués aux joueurs</option><option value="team">Équipes — dés partagés</option><option value="auto" selected>Mixte automatique</option></select></div><p class="tiny">En mode attribué, utilise le menu de chaque dé pour choisir son joueur.</p></section>
 </div></section><div><section class="panel span12"><div class="panelhead"><div><div class="eyebrow"></div><h3>Choisis ton mini-jeu</h3></div><span class="tag"></span></div><div class="gamegrid" id="gameGrid"><button class="gamecard" onclick="craps()"><span class="ico">🎰</span><b>Craps Casino</b><small>Deux dés, un point à refaire.</small></button>
-<button class="gamecard" onclick="yOpen()"><span class="ico">🏆</span><b>Yam’s</b><small>5 ou 6 dés · Feuille de score complète.</small></button>
+<button class="gamecard" onclick="kidMenu()"><span class="ico">🌟</span><b>Jeux enfants</b><small>Le défi des sommes · 3 à 6 dés</small></button><button class="gamecard" onclick="yOpen()"><span class="ico">🏆</span><b>Yam’s</b><small>5 ou 6 dés · Feuille de score complète.</small></button>
 <button class="gamecard" data-game="duel"><span class="ico">⚔️</span><b>Duel</b><small>Compare les totaux des joueurs.</small></button>
 <button class="gamecard" data-game="race"><span class="ico">🚀</span><b>Course au total</b><small>Atteins 100 points avant les autres.</small></button>
 <button class="gamecard" data-game="target"><span class="ico">🎯</span><b>Nombre cible</b><small>Approche-toi du total mystère.</small></button>
@@ -77,7 +77,7 @@ body{background:#0d0e1a;color:white;font-family:Arial,sans-serif}.wrap{max-width
 <button class="gamecard" data-game="challenge"><span class="ico">⚡</span><b>Défi mystère</b><small>Un défi aléatoire à chaque lancer.</small></button>
 <button class="gamecard" disabled style="cursor:default"><span class="ico">🐉</span><b>Go Dice RPG</b><small><strong style="color:#ffd58b">À venir</strong> · Aventure en 3D</small></button>
 </div><div class="gamearea hidden" id="gameArea"><div class="panelhead"><div><div class="eyebrow" id="gameEyebrow">ACTIVE GAME</div><h4 id="gameTitle">Partie</h4></div><button class="ghost" id="closeGameBtn">✕ Fermer</button></div><p class="muted" id="gameInfo">Lance tes dés physiques.</p><div class="gamebig" id="gameResult">—</div><div class="targetbox" id="gameMeta"></div><div class="game-actions" style="margin-top:12px"><button id="validateBtn">Valider le lancer</button><button class="secondary" id="nextBtn">Joueur suivant</button><button class="gold" id="newGameBtn">Nouvelle partie</button><button class="ghost" id="demoRollBtn">Lancer démo</button></div><div id="gameExtra" style="margin-top:14px"></div></div></section>
-</div><div class="footer">Go Dice par Kaiwen 3.1 · Application communautaire non officielle · GoDice et Particula sont des marques de leurs propriétaires.</div></div><div id="toast" class="toast hidden"></div>
+</div><div class="footer">Go Dice par Kaiwen 3.2 · Application communautaire non officielle · GoDice et Particula sont des marques de leurs propriétaires.</div></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/gh/ParticulaCode/GoDiceJavaScriptAPI@main/godice.js"></script>
 <script>
 'use strict';
@@ -444,6 +444,79 @@ function yDraw(){
  $('ys').innerHTML='<div class="layout"><aside class="pane">'+(end?'<h2>Partie terminée</h2><p class="accent">'+(winners.length>1?'Égalité · ':'Victoire · ')+winners.join(' et ')+' · '+Math.max(...totals)+' pts</p>':'<small>MANCHE '+(Math.floor(t/names.length)+1)+' / '+rows+'　·　LANCER '+roll+' / 3</small><h2>'+names[p]+'</h2><div class="diceRow">'+a.map((v,i)=>'<button aria-label="Dé '+(i+1)+' · '+v+'" aria-pressed="'+held[i]+'" '+(!roll||roll===3?'disabled':'')+' onclick="yHold('+i+')">'+(v?faces[v-1]:'·')+'</button>').join('')+'</div><button class="mint" '+(roll===3||held.every(Boolean)?'disabled':'')+' onclick="yRoll()">'+(real?'Valider le lancer':roll?'Relancer':'Lancer les dés')+'</button><p id="ym" role="status">'+(roll===3?'Choisis une ligne dans la feuille.':roll?'Touche les dés à garder en vert ou choisis un score.':real?'Lance tes GoDice puis valide.':'Lance les dés pour voir tes scores possibles.')+'</p><small>Une case cochée termine ton tour. × 0 barre la ligne.</small>')+'<details><summary>Règles et points</summary><p>Faces · somme des dés de la face choisie. Bonus de 35 dès 63 points sur ces six lignes.</p><p>Double · au moins deux dés identiques, seule la paire compte. Brelan et carré · au moins trois ou quatre identiques, somme de tous les dés. Chance · somme libre.</p><p>Full · un trio et une paire de valeurs différentes (25). Suites · quatre ou cinq valeurs consécutives (30 ou 40). Yam’s · cinq identiques ou plus (50).</p>'+(n===6?'<p>Suite de 1 à 6 (60). Six identiques (100).</p>':'')+'</details></aside><div class="pane score"><table>'+table+row('Total général',totals)+'</table></div></div>'
  const box=$('ys').querySelector('.score');box.scrollLeft=offset
  if(!end){const cell=box.querySelector('.current');if(cell.getBoundingClientRect().right>box.getBoundingClientRect().right||cell.getBoundingClientRect().left<box.querySelector('th').getBoundingClientRect().right)box.scrollLeft=cell.offsetLeft-box.querySelector('th').offsetWidth-box.querySelector('th').offsetLeft}
+}
+</script>
+<style>
+#kids{width:min(720px,96%);padding:0;border:1px solid #6950ac;background:radial-gradient(ellipse at top,#463780,#181932 65%);border-radius:24px;text-align:center}
+#kids header{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 16px;border-bottom:1px solid #ffffff20;font-size:15px}
+#kids button{margin:0;min-height:48px;touch-action:manipulation}
+#kidBody{padding:clamp(14px,4vw,36px)}
+#kids h2{color:white;font-size:clamp(24px,5vw,36px);margin:12px 0;letter-spacing:-.03em}
+#kids p{line-height:1.55;margin:14px auto;color:#dedbf9}
+#kids .krow{display:flex;gap:8px;justify-content:center;margin:20px auto;max-width:510px}
+#kids .krow button{flex:1;padding:14px 0;font-size:clamp(24px,5vw,36px);background:#393563;border:2px solid #7568ab;color:white;box-shadow:0 4px #100e2d}
+#kids .krow button[aria-pressed=true],#kids .kgo,#kids button.right{background:#56f1ce;border-color:#56f1ce;color:#111835}
+#kids .krow button.wrong{background:#ffbc83;color:#251830;border-color:#ffbc83}
+#kids .krow button:disabled{opacity:1;cursor:default;transform:none}
+#kids small{display:block;color:inherit;font-size:14px}
+#kids .kdie{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:min(13%,74px);aspect-ratio:1;padding:1.6%;background:#fffaf0;border-radius:20%;box-shadow:0 4px #c0b9dc;place-items:center;box-sizing:border-box}
+.kdie i{width:77%;aspect-ratio:1;background:#292350;border-radius:50%}
+#kids progress{width:100%;accent-color:#56f1ce}
+#kids .kmeta{display:flex;justify-content:space-between;color:#ffe29d;font-weight:bold;margin-bottom:8px}
+#kids .kgo{margin:5px}
+#kids #kmsg{color:#ffdc91}
+</style>
+<dialog id="kids" aria-label="Jeux enfants"><header><b>🌟 Jeux enfants</b><button class="secondary" onclick="$('kids').close()">Accueil</button></header><div id="kidBody"></div></dialog>
+<script>
+let K=null
+function kidChoices(n,total){
+ const pool=[-1,1,-2,2,-3,3].map(d=>total+d).filter(v=>v>=n&&v<=6*n).slice(0,4)
+ const pick=()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]
+ const options=[pick(),pick()]
+ options.splice(Math.floor(Math.random()*3),0,total)
+ return options
+}
+function kidDie(v){
+ return '<span class="kdie" role="img" aria-label="Dé de '+v+'">'+[...['','5','19','159','1379','13579','134679'][v]].map(p=>'<i style="grid-area:'+Math.ceil(p/3)+' / '+((p-1)%3+1)+'"></i>').join('')+'</span>'
+}
+function kidMenu(n=3){
+ K=null
+ if(!$('kids').open)$('kids').showModal()
+ $('kidBody').innerHTML='<div class="krow">'+[2,4,3].map(kidDie).join('')+'</div><h2>Le défi des sommes</h2><p>Additionne les points et touche le bon total.<br>Chaque bonne réponse rapporte une étoile !</p><b>Combien de dés veux-tu lancer ?</b><div class="krow">'+[3,4,5,6].map(i=>'<button aria-pressed="'+(i===n)+'" onclick="kidMenu('+i+')">'+i+'<small>dés</small></button>').join('')+'</div><button class="kgo" onclick="kidStart('+n+',false)">Jouer avec les dés virtuels</button> <button onclick="kidStart('+n+',true)">Jouer avec les GoDice</button><p id="kmsg" role="status">10 questions · Prends ton temps</p>'
+}
+function kidStart(n,real){
+ if(real&&physical().length<n){$('kmsg').textContent='Connecte au moins '+n+' GoDice dans Accueil → Dés et joueurs, puis reviens ici.';return}
+ K={n,real,ids:real?physical().slice(0,n).map(d=>d.id):[],score:0,round:0}
+ kidNext()
+}
+function kidNext(){
+ const k=K
+ if(k.round===10){
+ $('kidBody').innerHTML='<h2>'+ (k.score===10?'Sans faute !':'Défi terminé !')+'</h2><p style="font-size:30px">⭐ '+k.score+' / 10</p><p>'+ (k.score>=8?'Bravo, tu peux être fier de toi !':'Chaque partie te fait progresser !')+'</p><button class="kgo" onclick="kidStart('+k.n+','+k.real+')">Rejouer</button> <button onclick="kidMenu('+k.n+')">Changer de niveau</button><p id="kmsg" role="status"></p>';return}
+ k.round++;k.phase='roll';k.serial=ySerial
+ $('kidBody').innerHTML='<div class="kmeta"><span>Question '+k.round+' / 10</span><span id="kpoints">⭐ '+k.score+'</span></div><progress max="10" value="'+(k.round-1)+'"></progress><section id="kq"><h2>Lance tes '+k.n+' dés !</h2><p>Utilise les '+k.n+' premiers GoDice connectés. Attends que tous les dés soient arrêtés.</p><button class="kgo" onclick="kidRead()">Valider le lancer</button><p id="kmsg" role="status"></p></section>'
+ if(!k.real)kidRead()
+}
+function kidRead(){
+ const k=K
+ if(k.phase!=='roll')return
+ const ds=k.ids.map(id=>dice.get(id))
+ const missing=ds.filter(d=>!d?.connected||!(d.ys>k.serial)).length
+ if(missing){$('kmsg').textContent='Dés encore attendus : '+missing+'. Vérifie leur connexion et relance les dés manquants.';return}
+ k.a=k.real?ds.map(d=>d.value):Array.from({length:k.n},()=>1+Math.floor(Math.random()*6))
+ k.total=k.a.reduce((a,b)=>a+b,0);k.phase='answer'
+ $('kq').innerHTML='<h2>Combien de points en tout ?</h2><div class="krow">'+k.a.map(kidDie).join('')+'</div><div class="krow" id="kopts">'+kidChoices(k.n,k.total).map(v=>'<button onclick="kidAnswer('+v+')">'+v+'</button>').join('')+'</div><div id="kfeedback" aria-live="polite">Choisis une réponse.</div>'
+}
+function kidAnswer(v){
+ const k=K
+ if(k.phase!=='answer')return
+ k.phase='done'
+ const ok=v===k.total
+ if(ok)k.score++
+ $('kpoints').textContent='⭐ '+k.score
+ $('kids').querySelector('progress').value=k.round
+ for(const b of $('kopts').children){b.disabled=true;b.className=+b.textContent===k.total?'right':+b.textContent===v?'wrong':''}
+ $('kfeedback').innerHTML='<b>'+(ok?'Bravo ! Une étoile de plus ⭐':'Bien essayé ! Comptons ensemble.')+'</b><p style="font-size:clamp(17px,4vw,24px)">'+k.a.join(' + ')+' = <strong>'+k.total+'</strong></p><button class="kgo" onclick="kidNext()">'+(k.round===10?'Voir mon résultat':'Question suivante →')+'</button>'
 }
 </script>
 </body></html>
